@@ -1,0 +1,1 @@
+window.Station=window.Station||{},window.Station.Apps=window.Station.Apps||{},window.Station.Apps.tabsStudioRegisteredScript=!0;

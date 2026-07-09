@@ -1,0 +1,792 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Overlock:wght@400;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <div class="nav-bar">
+        <div class="nav-logo">
+            <a href="../index.html">
+                <img src="../assests/images/logo.avif" alt="Theobroma Logo">
+                </a>
+        </div>
+        <div class="nav-links">
+            <div class="nav-item">
+                <a href="./about.html">About Us</a>
+            </div>
+        
+            <div class="nav-item">
+                <a href="./product.html">Products</a>
+            </div>
+        
+            <div class="nav-item">
+                <a href="./specialityCakes.html">Speciality Cakes</a>
+            </div>
+        
+            <div class="nav-item order-btn">
+                <a href="#signup-popup">Order Online</a>
+            </div>
+
+
+            <div id="signup-popup" class="popup">
+                <div class="popup-content">
+            
+                    <a href="#" class="close-btn">&times;</a>
+            
+                    <h2>Login</h2>
+            
+                    <form action="../index.html">
+            
+                        <input type="email" placeholder="Email" required>
+            
+                        <input type="password" placeholder="Password" required>
+            
+                        <button type="submit">Login</button>
+                    </form>
+            
+                </div>
+            </div>
+            
+        </div>
+
+     </div>
+    
+     <section class="product-section">
+
+        <div class="order-content product">
+    
+            <h1>THEOBROMA PRODUCTS</h1>
+    
+            <div class="diamond-container">
+    
+                <div class="diamond"></div>
+                <div class="diamond"></div>
+                <div class="diamond"></div>
+                <div class="diamond"></div>
+    
+            </div>
+    
+            <p>
+                At Theobroma, we offer a wide range of products, both sweet & savoury. Our offerings include indulgent brownies, cakes & desserts, artisanal breads, puffs & quiches, wholesome sandwiches, wraps & rolls, beverages and more.
+            </p>
+    
+            
+    
+        </div>
+    
+    
+    </section>
+
+    <section class="products-section">
+
+        <div class="products-grid">
+    
+            <!-- <div class="product-card">
+                <img src="../assests/images/product-brownie.webp" alt="Brownies">
+                <h3>Brownies</h3>
+                
+            </div> -->
+            <div class="product-card" data-name="Brownies">
+
+                <img src="../assests/images/product-brownie.webp" alt="Brownies">
+            
+                <h3>Brownies</h3>
+            
+                <div class="product-footer">
+
+                    <p class="price">₹220</p>
+            
+                    <div class="cart-container">
+
+                        <button
+                            class="add-to-cart-btn"
+                            data-name="Brownies"
+                            data-price="220">
+                            🛒 Add to Cart
+                        </button>
+                    
+                        <div class="quantity-controls">
+                    
+                            <button class="minus-btn">−</button>
+                    
+                            <span class="quantity">1</span>
+                    
+                            <button class="plus-btn">+</button>
+                    
+                        </div>
+                    
+                    </div>
+            
+                </div>
+            
+            
+            </div>
+    
+
+            <div class="product-card" data-name="Breads">
+
+                <img src="../assests/images/product-bread.jpg" alt="Breads">
+            
+                <h3>Breads</h3>
+            
+                <div class="product-footer">
+
+                    <p class="price">₹120</p>
+            
+                    <div class="cart-container">
+
+                        <button
+                            class="add-to-cart-btn"
+                            data-name="Breads"
+                            data-price="120">
+                            🛒 Add to Cart
+                        </button>
+                    
+                        <div class="quantity-controls">
+                    
+                            <button class="minus-btn">−</button>
+                    
+                            <span class="quantity">1</span>
+                    
+                            <button class="plus-btn">+</button>
+                    
+                        </div>
+                    
+                    </div>
+            
+                </div>
+            
+            
+            </div>
+
+             
+
+            <div class="product-card" data-name="Croissant, Danishes & Muffins">
+
+                <img src="../assests/images/productmuffin.webp" alt="Croissants">
+            
+                <h3>Croissant, Danishes & Muffins</h3>
+            
+                <div class="product-footer">
+
+                    <p class="price">₹120</p>
+            
+                    <div class="cart-container">
+
+                        <button
+                            class="add-to-cart-btn"
+                            data-name="Croissant, Danishes & Muffins"
+                            data-price="120">
+                            🛒 Add to Cart
+                        </button>
+                    
+                        <div class="quantity-controls">
+                    
+                            <button class="minus-btn">−</button>
+                    
+                            <span class="quantity">1</span>
+                    
+                            <button class="plus-btn">+</button>
+                    
+                        </div>
+                    
+                    </div>
+            
+                </div>
+            
+            
+            </div>
+
+            
+    
+
+            <div class="product-card" data-name="Pastries">
+
+                <img src="../assests/images/product-pastrie.jpg" alt="Pastries">
+            
+                <h3>Pastries</h3>
+            
+                <div class="product-footer">
+
+                    <p class="price">₹180</p>
+            
+                    <div class="cart-container">
+
+                        <button
+                            class="add-to-cart-btn"
+                            data-name="Pastries"
+                            data-price="180">
+                            🛒 Add to Cart
+                        </button>
+                    
+                        <div class="quantity-controls">
+                    
+                            <button class="minus-btn">−</button>
+                    
+                            <span class="quantity">1</span>
+                    
+                            <button class="plus-btn">+</button>
+                    
+                        </div>
+                    
+                    </div>
+            
+                </div>
+            
+            
+            </div>
+    
+            <!-- <div class="product-card">
+                <img src="../assests/images/product-beverage.jpg" alt="Beverages">
+                <h3>Beverages</h3>   
+            </div> -->
+
+            <div class="product-card" data-name="Beverages">
+
+                <img src="../assests/images/product-beverage.jpg" alt="Pastries">
+            
+                <h3>Beverages</h3>
+            
+                <div class="product-footer">
+
+                    <p class="price">₹800</p>
+            
+                    <div class="cart-container">
+
+                        <button
+                            class="add-to-cart-btn"
+                            data-name="Beverages"
+                            data-price="800">
+                            🛒 Add to Cart
+                        </button>
+                    
+                        <div class="quantity-controls">
+                    
+                            <button class="minus-btn">−</button>
+                    
+                            <span class="quantity">1</span>
+                    
+                            <button class="plus-btn">+</button>
+                    
+                        </div>
+                    
+                    </div>
+            
+                </div>
+            
+            
+            </div>
+    
+            <!-- <div class="product-card">
+                <img src="../assests/images/product-sandwich.webp" alt="Sandwiches">
+                <h3>Sandwiches</h3>    
+            </div> -->
+
+            <div class="product-card" data-name="Sandwiches">
+
+                <img src="../assests/images/product-sandwich.webp" alt="Pastries">
+            
+                <h3>Sandwiches</h3>
+            
+                <div class="product-footer">
+
+                    <p class="price">₹140</p>
+            
+                    <div class="cart-container">
+
+                        <button
+                            class="add-to-cart-btn"
+                            data-name="Sandwiches"
+                            data-price="140">
+                            🛒 Add to Cart
+                        </button>
+                    
+                        <div class="quantity-controls">
+                    
+                            <button class="minus-btn">−</button>
+                    
+                            <span class="quantity">1</span>
+                    
+                            <button class="plus-btn">+</button>
+                    
+                        </div>
+                    
+                    </div>
+            
+                </div>
+            
+            
+            </div>
+    
+            <!-- <div class="product-card">
+                <img src="../assests/images/product-buiscuit.jpg" alt="Cookies">
+                <h3>Cookies</h3>
+               
+            </div> -->
+
+            <div class="product-card" data-name="Cookies">
+
+                <img src="../assests/images/product-buiscuit.jpg" alt="Pastries">
+            
+                <h3>Cookies</h3>
+            
+                <div class="product-footer">
+
+                    <p class="price">₹80</p>
+            
+                    <div class="cart-container">
+
+                        <button
+                            class="add-to-cart-btn"
+                            data-name="Cookies"
+                            data-price="80">
+                            🛒 Add to Cart
+                        </button>
+                    
+                        <div class="quantity-controls">
+                    
+                            <button class="minus-btn">−</button>
+                    
+                            <span class="quantity">1</span>
+                    
+                            <button class="plus-btn">+</button>
+                    
+                        </div>
+                    
+                    </div>
+            
+                </div>
+            
+            
+            </div>
+    
+            <!-- <div class="product-card">
+                <img src="../assests/images/product-cake.webp" alt="Cakes">
+                <h3>Cakes</h3> -->
+
+                <div class="product-card" data-name="Cakes">
+
+                    <img src="../assests/images/product-cake.webp" alt="Pastries">
+                
+                    <h3>Cakes</h3>
+                
+                    <div class="product-footer">
+    
+                        <p class="price">₹190</p>
+                
+                        <div class="cart-container">
+    
+                            <button
+                                class="add-to-cart-btn"
+                                data-name="Cakes"
+                                data-price="190">
+                                🛒 Add to Cart
+                            </button>
+                        
+                            <div class="quantity-controls">
+                        
+                                <button class="minus-btn">−</button>
+                        
+                                <span class="quantity">1</span>
+                        
+                                <button class="plus-btn">+</button>
+                        
+                            </div>
+                        
+                        </div>
+                
+                    </div>
+                
+                
+                </div>
+                
+           
+            <!-- <div class="product-card">
+                <img src="../assests/images/product-combo.jpg" alt="Cakes">
+                <h3>Combos</h3>
+                
+            </div> -->
+
+            <div class="product-card" data-name="Combos">
+
+                <img src="../assests/images/product-combo.jpg" alt="Pastries">
+            
+                <h3>Combos</h3>
+            
+                <div class="product-footer">
+
+                    <p class="price">₹300</p>
+            
+                    <div class="cart-container">
+
+                        <button
+                            class="add-to-cart-btn"
+                            data-name="Combos"
+                            data-price="300">
+                            🛒 Add to Cart
+                        </button>
+                    
+                        <div class="quantity-controls">
+                    
+                            <button class="minus-btn">−</button>
+                    
+                            <span class="quantity">1</span>
+                    
+                            <button class="plus-btn">+</button>
+                    
+                        </div>
+                    
+                    </div>
+            
+                </div>
+            
+            
+            </div>
+            <!-- <div class="product-card">
+                <img src="../assests/images/product-cupcake.webp" alt="Cakes">
+                <h3>Desserts & CupCakes</h3>
+                
+            </div> -->
+
+            <div class="product-card" data-name="Desserts & CupCakes">
+
+                <img src="../assests/images/product-cupcake.webp" alt="Pastries">
+            
+                <h3>Desserts & CupCakes</h3>
+            
+                <div class="product-footer">
+
+                    <p class="price">₹190</p>
+            
+                    <div class="cart-container">
+
+                        <button
+                            class="add-to-cart-btn"
+                            data-name="Desserts & CupCakes"
+                            data-price="190">
+                            🛒 Add to Cart
+                        </button>
+                    
+                        <div class="quantity-controls">
+                    
+                            <button class="minus-btn">−</button>
+                    
+                            <span class="quantity">1</span>
+                    
+                            <button class="plus-btn">+</button>
+                    
+                        </div>
+                    
+                    </div>
+            
+                </div>
+            
+            
+            </div>
+            
+            <!-- <div class="product-card">
+                <img src="../assests/images/product-tea-cake.webp" alt="Cakes">
+                <h3>Tea Cakes</h3>
+                
+            </div> -->
+
+            <div class="product-card" data-name="Tea Cakes">
+
+                <img src="../assests/images/product-tea-cake.webp" alt="Pastries">
+            
+                <h3>Tea Cakes</h3>
+            
+                <div class="product-footer">
+
+                    <p class="price">₹280</p>
+            
+                    <div class="cart-container">
+
+                        <button
+                            class="add-to-cart-btn"
+                            data-name="Tea Cakes"
+                            data-price="280">
+                            🛒 Add to Cart
+                        </button>
+                    
+                        <div class="quantity-controls">
+                    
+                            <button class="minus-btn">−</button>
+                    
+                            <span class="quantity">1</span>
+                    
+                            <button class="plus-btn">+</button>
+                    
+                        </div>
+                    
+                    </div>
+            
+                </div>
+            
+            
+            </div>
+            <!-- <div class="product-card">
+                <img src="../assests/images/product-gifting.webp" alt="Cakes">
+                <h3>Gifting</h3>
+                
+            </div> -->
+
+            <div class="product-card" data-name="Gifting">
+
+                <img src="../assests/images/product-gifting.webp" alt="Pastries">
+            
+                <h3>Gifting</h3>
+            
+                <div class="product-footer">
+
+                    <p class="price">₹500</p>
+            
+                    <div class="cart-container">
+
+                        <button
+                            class="add-to-cart-btn"
+                            data-name="Gifting"
+                            data-price="500">
+                            🛒 Add to Cart
+                        </button>
+                    
+                        <div class="quantity-controls">
+                    
+                            <button class="minus-btn">−</button>
+                    
+                            <span class="quantity">1</span>
+                    
+                            <button class="plus-btn">+</button>
+                    
+                        </div>
+                    
+                    </div>
+            
+                </div>
+            
+            
+            </div>
+            <!-- <div class="product-card">
+                <img src="../assests/images/product-collectible.webp" alt="Cakes">
+                <h3>Collectibles</h3>
+                
+            </div> -->
+
+            <div class="product-card" data-name="Collectibles">
+
+                <img src="../assests/images/product-collectible.webp" alt="Pastries">
+            
+                <h3>Collectibles</h3>
+            
+                <div class="product-footer">
+
+                    <p class="price">₹1000</p>
+            
+                    <div class="cart-container">
+
+                        <button
+                            class="add-to-cart-btn"
+                            data-name="Collectibles"
+                            data-price="1000">
+                            🛒 Add to Cart
+                        </button>
+                    
+                        <div class="quantity-controls">
+                    
+                            <button class="minus-btn">−</button>
+                    
+                            <span class="quantity">1</span>
+                    
+                            <button class="plus-btn">+</button>
+                    
+                        </div>
+                    
+                    </div>
+            
+                </div>
+            
+            
+            </div>
+            <!-- <div class="product-card">
+                <img src="../assests/images/product-magospecial.webp "alt="Cakes">
+                <h3>Mango Special</h3>
+                
+            </div> -->
+            <div class="product-card" data-name="Mango Special">
+
+                <img src="../assests/images/product-magospecial.webp" alt="Pastries">
+            
+                <h3>Mango Special</h3>
+            
+                <div class="product-footer">
+
+                    <p class="price">₹1000</p>
+            
+                    <div class="cart-container">
+
+                        <button
+                            class="add-to-cart-btn"
+                            data-name="Mango Special"
+                            data-price="1000">
+                            🛒 Add to Cart
+                        </button>
+                    
+                        <div class="quantity-controls">
+                    
+                            <button class="minus-btn">−</button>
+                    
+                            <span class="quantity">1</span>
+                    
+                            <button class="plus-btn">+</button>
+                    
+                        </div>
+                    
+                    </div>
+            
+                </div>
+            
+            
+            </div>
+        </div>
+    
+    </section>
+
+    <section class="order-section">
+
+        <div class="order-content">
+    
+            <h1>For Queries & Orders</h1>
+    
+            <div class="diamond-container">
+    
+                <div class="diamond"></div>
+                <div class="diamond"></div>
+                <div class="diamond"></div>
+                <div class="diamond"></div>
+    
+            </div>
+    
+            <p>
+                Please contact us with your queries or to discuss your requirements.
+            </p>
+    
+            
+    
+        </div>
+    
+        <div class="horse-cart">
+    
+            <img src="../assests/images/horse.png" alt="horse cart">
+    
+        </div>
+    
+    </section>
+
+    <footer class="footer">
+
+        <div class="footer-container">
+    
+          <!-- logo -->
+    
+          <div class="footer-logo">
+            <img src="../assests/images/theo-logo-footer.jpg" alt="logo">
+          </div>
+    
+          <!-- links -->
+    
+          <div class="footer-links">
+    
+            <ul>
+              <li><a href="#">OUR STORY</a></li>
+              <li><a href="#">OUR PRODUCTS</a></li>
+              <li><a href="#">SPECIALITY CAKES</a></li>
+              <li><a href="#">BLOGS</a></li>
+              <li><a href="#">CSR</a></li>
+              <li><a href="#">HTML SITEMAP</a></li>
+            </ul>
+    
+            <ul>
+              <li><a href="#">PRIVACY POLICY</a></li>
+              <li><a href="#">COOKIE POLICY</a></li>
+              <li><a href="#">REFUND POLICY</a></li>
+              <li><a href="#">FAQs</a></li>
+              <li><a href="#">NUTRITIONAL INFO</a></li>
+              <li><a href="#">CORPORATE GIFTING</a></li>
+            </ul>
+    
+          </div>
+    
+          <!-- contact -->
+    
+          <div class="footer-contact">
+    
+            <p><i class="fa-solid fa-phone"></i>+91 8182-881881</p>
+    
+            <p><i class="fa-solid fa-envelope"></i>contact@theobroma.in</p>
+    
+            <div class="social-icons">
+    
+              <a href="#"><i class="fa-brands fa-youtube"></i></a>
+    
+              <a href="#"><i class="fa-brands fa-instagram"></i></a>
+    
+              <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+    
+            </div>
+    
+          </div>
+    
+          <!-- subscribe -->
+    
+          <div class="subscribe">
+    
+            <h3>Sign up for updates</h3>
+    
+            <div class="subscribe-box">
+    
+              <input type="email" placeholder="Enter your email...">
+    
+              <button>SIGN UP</button>
+    
+            </div>
+    
+            <div class="stores">
+    
+              OUR STORES -  Agra | Ahmedabad | Ambala | Anand | Bengaluru | Bhilai | 
+              Bhopal | Chandigarh-Mohali | Chennai | Coimbatore | Dehradun | Delhi |
+               Faridabad | Ghaziabad | Gurgaon | Goa | Hosur | Hyderabad | Indore | Jaipur |
+                Jalandhar | Kanpur | Karnal | Lucknow | Ludhiana | Meerut | Mumbai | Mysore | 
+                Nagpur | Nashik | Navi Mumbai | Noida | Patiala | Prayagraj | Pune | Punjab |
+                 Raipur | Rajkot | Rohtak | Surat | Thane | Vadodara | Varanasi | Vijaywada
+
+
+    
+            </div>
+    
+            <div class="disclaimer">
+    
+              FRANCHISE DISCLAIMER - Theobroma does not offer any
+              franchise, dealership or distributorship opportunities.
+              Any claim to the contrary is unauthorised and fraudulent.
+              Theobroma disclaims all liability arising from it.
+    
+            </div>
+    
+          </div>
+    
+        </div>
+    
+      </footer>
+    
+      <script src="../js/cart.js"></script>
+ 
+</body>
+</html>
