@@ -29,9 +29,17 @@
             <div class="nav-item">
                 <a href="./specialityCakes.html">Speciality Cakes</a>
             </div>
-        
+            
+            <div class="nav-item" id="cart-container">
+                <a href="./cart.html">Cart</a>
+            </div>
+
             <div class="nav-item order-btn">
                 <a href="#signup-popup">Order Online</a>
+            </div>
+
+            <div class="nav-item" id="logout-container">
+                <a href="#" id="logoutBtn">Logout</a>
             </div>
 
 
@@ -49,6 +57,69 @@
                         <input type="password" placeholder="Password" required>
             
                         <button type="submit">Login</button>
+
+                        <p>
+                            Don't have an account?
+                            <a href="#register-popup">Sign Up</a>
+                        </p>
+                    </form>
+            
+                </div>
+            </div>
+
+            <div id="register-popup" class="popup">
+                <div class="popup-content">
+            
+                    <a href="#" class="close-btn">&times;</a>
+            
+                    <h2>Sign Up</h2>
+            
+                    <form id="signupForm">
+            
+                        <input
+                            type="text"
+                            id="name"
+                            name="name"
+                            placeholder="Full Name"
+                            required
+                        >
+            
+                        <input
+                            type="email"
+                            id="email"
+                            name="email"
+                            placeholder="Email"
+                            required
+                        >
+            
+                        <input
+                            type="tel"
+                            id="phone"
+                            name="phone"
+                            placeholder="Phone Number"
+                            required
+                        >
+            
+                        <input
+                            type="password"
+                            id="password"
+                            name="password"
+                            placeholder="Password"
+                            required
+                        >
+            
+                        <input
+                            type="password"
+                            id="confirmPassword"
+                            name="confirmPassword"
+                            placeholder="Confirm Password"
+                            required
+                        >
+            
+                        <button type="submit">Sign Up</button>
+            
+                       
+            
                     </form>
             
                 </div>
@@ -370,7 +441,9 @@
         
           </footer>
    
-
+          <script src="../js/logout.js"></script>
+          <script src="../js/cart-nav.js"></script>
+          <script src="../js/Signup.js"></script>
 
 </body>
 </html>

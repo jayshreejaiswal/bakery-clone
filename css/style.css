@@ -1123,6 +1123,12 @@ summary{
     text-align:center;
     margin-top: 12px;
 }
+.cart-summary{
+    padding-top: 80px;
+}
+.cart-items{
+    margin-top: 80px;
+}
 
 
 

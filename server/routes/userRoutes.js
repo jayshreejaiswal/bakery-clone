@@ -312,7 +312,7 @@ router.get("/cart/:userId", (req, res) => {
     const userId = req.params.userId;
 
     const sql = `
-        SELECT product_name, quantity
+        SELECT product_name, quantity,price
         FROM cart
         WHERE user_id = ?
     `;
