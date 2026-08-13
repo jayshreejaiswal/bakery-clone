@@ -29,6 +29,7 @@ if (response.ok) {
     localStorage.setItem("user", JSON.stringify(data.user));
 
     alert(data.message);
+    window.location.reload();
 
 } else {
 

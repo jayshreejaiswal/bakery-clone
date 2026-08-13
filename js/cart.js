@@ -1,220 +1,88 @@
 const productCards = document.querySelectorAll(".product-card");
 
-
-
-productCards.forEach(card => {
-
+function attachCartControls(card) {
+    if (card.dataset.cartControlsAttached) return;
+    card.dataset.cartControlsAttached = "true";
     const addButton = card.querySelector(".add-to-cart-btn");
     const plusBtn = card.querySelector(".plus-btn");
     const minusBtn = card.querySelector(".minus-btn");
     const quantityControls = card.querySelector(".quantity-controls");
     const quantityText = card.querySelector(".quantity");
 
-    let quantity = 1;
     addButton.addEventListener("click", async () => {
-        console.log("Add button clicked");
-        
         const user = localStorage.getItem("user");
-    
         if (!user) {
             alert("Please login first.");
             return;
         }
-    
         const loggedInUser = JSON.parse(user);
-    
-        const productName = addButton.dataset.name;
-        const price = addButton.dataset.price;
-        console.log(productName);
-        console.log(price);
-        console.log(loggedInUser.id);
-    
         try {
-    
             const response = await fetch("http://localhost:3000/cart/add", {
-    
                 method: "POST",
-    
-                headers: {
-                    "Content-Type": "application/json"
-                },
-    
-                body: JSON.stringify({
-    
-                    user_id: loggedInUser.id,
-                    product_name: productName,
-                    price: price
-    
-                })
-    
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ user_id: loggedInUser.id, product_name: addButton.dataset.name, price: addButton.dataset.price })
             });
-    
-            console.log(response);
-
             const data = await response.json();
-
-            console.log(data);
-    
             alert(data.message);
-    
             addButton.style.display = "none";
             quantityControls.style.display = "flex";
-    
-            quantity = 1;
-            quantityText.textContent = quantity;
-    
+            quantityText.textContent = "1";
         } catch (error) {
-    
             console.log(error);
             alert("Unable to add product.");
-    
         }
-    
     });
-    plusBtn.addEventListener("click", async () => {
 
+    plusBtn.addEventListener("click", async () => updateQuantity(1));
+    minusBtn.addEventListener("click", async () => updateQuantity(-1));
+
+    async function updateQuantity(change) {
         const loggedInUser = JSON.parse(localStorage.getItem("user"));
-    
-        const productName = addButton.dataset.name;
-    
         try {
-    
-            const response = await fetch("http://localhost:3000/cart/increase", {
-    
+            await fetch(`http://localhost:3000/cart/${change > 0 ? "increase" : "decrease"}`, {
                 method: "PUT",
-    
-                headers: {
-                    "Content-Type": "application/json"
-                },
-    
-                body: JSON.stringify({
-    
-                    user_id: loggedInUser.id,
-                    product_name: productName
-    
-                })
-    
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ user_id: loggedInUser.id, product_name: addButton.dataset.name })
             });
-    
-            const data = await response.json();
-    
-            console.log(data.message);
-    
-            let quantity = Number(card.dataset.quantity || 1);
-
-            quantity++;
-
-           card.dataset.quantity = quantity;
-
-           quantityText.textContent = quantity;
-    
+            const quantity = Number(card.dataset.quantity || 1) + change;
+            if (quantity <= 0) {
+                card.dataset.quantity = "1";
+                quantityControls.style.display = "none";
+                addButton.style.display = "block";
+            } else {
+                card.dataset.quantity = quantity;
+                quantityText.textContent = quantity;
+            }
         } catch (error) {
-    
             console.log(error);
-    
         }
-    
-    });
-    minusBtn.addEventListener("click", async () => {
-
-        const loggedInUser = JSON.parse(localStorage.getItem("user"));
-    
-        const productName = addButton.dataset.name;
-    
-        try {
-    
-            const response = await fetch("http://localhost:3000/cart/decrease", {
-    
-                method: "PUT",
-    
-                headers: {
-                    "Content-Type": "application/json"
-                },
-    
-                body: JSON.stringify({
-    
-                    user_id: loggedInUser.id,
-                    product_name: productName
-    
-                })
-    
-            });
-    
-            const data = await response.json();
-    
-            console.log(data.message);
-    
-            let quantity = Number(card.dataset.quantity || 1);
-
-quantity--;
-
-if (quantity <= 0) {
-
-    card.dataset.quantity = 1;
-
-    quantityControls.style.display = "none";
-    addButton.style.display = "block";
-
-    return;
+    }
 }
 
-card.dataset.quantity = quantity;
-
-quantityText.textContent = quantity;
-    
-        } catch (error) {
-    
-            console.log(error);
-    
-        }
-    
-    });
-
-});
+productCards.forEach(attachCartControls);
+document.addEventListener("product:added", (event) => attachCartControls(event.detail));
+document.addEventListener("product:added", loadCart);
 
 async function loadCart() {
-
     const user = JSON.parse(localStorage.getItem("user"));
-
-    // If user is not logged in, do nothing
     if (!user) return;
-
     try {
-
-        const response = await fetch(`http://localhost:3000/cart/${user.id}`);
-
+        const response = await fetch(`http://localhost:3000/cart/${user.id}`, {
+            headers: { "X-User-Id": user.id }
+        });
+        if (!response.ok) throw new Error("Unable to load cart");
         const cartItems = await response.json();
-
         cartItems.forEach(item => {
-
-            const card = document.querySelector(
-                `.product-card[data-name="${item.product_name}"]`
-            );
-        
+            const card = document.querySelector(`.product-card[data-name="${item.product_name}"]`);
             if (!card) return;
             card.dataset.quantity = item.quantity;
-        
-            const addButton = card.querySelector(".add-to-cart-btn");
-            const quantityControls = card.querySelector(".quantity-controls");
-            const quantityText = card.querySelector(".quantity");
-        
-            addButton.style.display = "none";
-            quantityControls.style.display = "flex";
-        
-            quantityText.textContent = item.quantity;
-        
+            card.querySelector(".add-to-cart-btn").style.display = "none";
+            card.querySelector(".quantity-controls").style.display = "flex";
+            card.querySelector(".quantity").textContent = item.quantity;
         });
-
     } catch (error) {
-
         console.log(error);
-
     }
-
 }
 
 loadCart();
-
-
-
-

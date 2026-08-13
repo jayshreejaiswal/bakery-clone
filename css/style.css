@@ -1123,6 +1123,14 @@ summary{
     text-align:center;
     margin-top: 12px;
 }
+
+.admin-product-actions {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 14px;
+}
+
 .cart-summary{
     padding-top: 80px;
 }
@@ -1130,13 +1138,72 @@ summary{
     margin-top: 80px;
 }
 
+.admin-product-actions button {
+    border: 1px solid #A9802A;
+    background: #fff;
+    color: #A9802A;
+    border-radius: 4px;
+    cursor: pointer;
+    padding: 6px 10px;
+}
 
+.admin-product-actions .delete-product-btn {
+    color: #a12f2f;
+    border-color: #a12f2f;
+}
 
+/* Admins manage the catalog here; customers retain the purchase controls. */
+.is-admin .cart-container {
+    display: none;
+}
 
+.admin-product-panel {
+    background: #fff;
+    padding: 20px 50px 0;
+    text-align: right;
+    margin-bottom: 20px;
+}
 
+.admin-product-panel[hidden],
+.product-form[hidden] {
+    display: none;
+}
 
+.admin-product-panel button {
+    background: #A9802A;
+    border: none;
+    border-radius: 4px;
+    color: white;
+    cursor: pointer;
+    padding: 9px 14px;
+}
 
+.product-form {
+    background: #fff6f4;
+    border: 1px solid #e8c9b6;
+    margin-bottom: 24px;
+    padding: 20px;
+}
 
+.product-form h2 {
+    color: #A9802A;
+    font-size: 22px;
+    margin-bottom: 14px;
+}
 
+.product-form input {
+    display: block;
+    margin: 10px 0;
+    max-width: 520px;
+    padding: 10px;
+    width: 100%;
+}
 
-  
+.product-form button {
+    background: #A9802A;
+    border: none;
+    color: white;
+    cursor: pointer;
+    margin-right: 8px;
+    padding: 9px 14px;
+}

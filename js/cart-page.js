@@ -15,9 +15,14 @@ async function loadCart() {
 
     try {
 
-        const response = await fetch(`http://localhost:3000/cart/${user.id}`);
+        const response = await fetch(`http://localhost:3000/cart/${user.id}`, {
+            headers: { "X-User-Id": user.id }
+        });
 
         const cartItems = await response.json();
+        if (!response.ok) {
+            throw new Error(cartItems.message || "Unable to load cart");
+        }
         if (cartItems.length === 0) {
 
             document.getElementById("cart-items").innerHTML = `

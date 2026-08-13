@@ -69,66 +69,7 @@
                 </div>
             </div>
 
-            <div id="register-popup" class="popup">
-                <div class="popup-content">
             
-                    <a href="#" class="close-btn">&times;</a>
-            
-                    <h2>Sign Up</h2>
-            
-                    <form id="signupForm">
-            
-                        <input
-                            type="text"
-                            id="name"
-                            name="name"
-                            placeholder="Full Name"
-                            required
-                        >
-            
-                        <input
-                            type="email"
-                            id="email"
-                            name="email"
-                            placeholder="Email"
-                            required
-                        >
-            
-                        <input
-                            type="tel"
-                            id="phone"
-                            name="phone"
-                            placeholder="Phone Number"
-                            required
-                        >
-            
-                        <input
-                            type="password"
-                            id="password"
-                            name="password"
-                            placeholder="Password"
-                            required
-                        >
-            
-                        <input
-                            type="password"
-                            id="confirmPassword"
-                            name="confirmPassword"
-                            placeholder="Confirm Password"
-                            required
-                        >
-            
-                        <button type="submit">Sign Up</button>
-            
-                        <p>
-                            Already have an account?
-                            <a href="#signup-popup">Login</a>
-                        </p>
-            
-                    </form>
-            
-                </div>
-            </div>
             
         </div>
 
@@ -158,6 +99,19 @@
         </div>
     
     
+    </section>
+
+    <section id="admin-product-panel" class="admin-product-panel" hidden>
+        <button id="add-product-btn" type="button">Add Product</button>
+
+        <form id="product-form" class="product-form" hidden>
+            <h2 id="product-form-title">Add Product</h2>
+            <input id="product-name" type="text" placeholder="Product name" required>
+            <input id="product-price" type="number" min="0" step="0.01" placeholder="Price" required>
+            <input id="product-image" type="text" placeholder="Image URL or local path" required>
+            <button type="submit">Save Product</button>
+            <button id="cancel-product-form" type="button">Cancel</button>
+        </form>
     </section>
 
     <section class="products-section">
@@ -860,11 +814,12 @@
         </div>
     
       </footer>
-    
+
       <script src="../js/cart.js"></script>
       <script src="../js/logout.js"></script>
       <script src="../js/cart-nav.js"></script>
-      <script src="../js/Signup.js"></script>
+      <script src="../js/product-sync.js"></script>
+      <script src="../js/admin.js"></script>
  
 </body>
 </html>
